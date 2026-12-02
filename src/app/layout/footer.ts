@@ -10,7 +10,7 @@ import { Icon } from '../shared/icon';
     <footer class="footer">
       <div class="container grid">
         <div class="brand">
-          <img [src]="site.logoWhite" alt="Safir Mediterranean" width="301" height="144" loading="lazy" />
+          <img [src]="site.logoWhite" alt="Safir Mediterranean" width="301" height="91" loading="lazy" />
           <p>{{ site.tagline }}</p>
         </div>
 

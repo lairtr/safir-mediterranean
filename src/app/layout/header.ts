@@ -32,7 +32,7 @@ import { OpenStatus } from '../shared/open-status';
     <header class="header" [class.scrolled]="scrolled()">
       <div class="container bar">
         <a routerLink="/" class="logo" aria-label="Safir Mediterranean home">
-          <img [src]="site.logo" alt="Safir Mediterranean" width="301" height="144" />
+          <img [src]="site.logo" alt="Safir Mediterranean" width="301" height="91" />
         </a>
 
         <nav class="nav" aria-label="Main">
