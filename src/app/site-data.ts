@@ -70,7 +70,7 @@ export const SITE = {
     { ...img('hero-homemade-bread', [640, 1024, 1600, 2400, 3024]), alt: 'Freshly baked homemade bread', position: 'center' },
   ],
 
-  intro: 'Authentic Turkish & Mediterranean kitchen in Long Island City',
+  intro: 'Authentic Turkish & Mediterranean cuisine in the heart of Long Island City',
 
   home: {
     menu: {
@@ -119,7 +119,9 @@ export const SITE = {
     { name: 'Baklava', menuItem: 'Baklava', ...img('dish-baklava', [480, 960]) },
   ],
 
+  // First = the restaurant's preferred channel (Toast: no commission).
   deliveryPartners: [
+    { name: 'Toast', logo: 'images/toast.svg', url: 'https://order.toasttab.com/online/safir-mediterranean-lic-47-31-vernon-boulevard' },
     { name: 'DoorDash', logo: 'images/doordash.png', url: 'https://www.doordash.com/store/safir-mediterranean-queens-2578388' },
     { name: 'Seamless', logo: 'images/seamless.png', url: 'https://www.seamless.com/menu/safir-47-31-vernon-blvd-queens/4380976' },
     { name: 'Uber Eats', logo: 'images/ubereats.png', url: 'https://www.ubereats.com/store/safir/ear8DddWSre9TdiRovGlqw' },
