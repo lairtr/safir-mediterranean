@@ -75,7 +75,7 @@ export const SITE = {
   home: {
     menu: {
       title: 'Signature Dishes',
-      text: 'Our menu is most popular for its kebabs and pides, but we also offer a wide variety of healthy, vegetarian appetizers and main dishes.',
+      text: 'At Safir, there’s something for everyone to enjoy. Our menu brings together the vibrant flavors of Turkish and Mediterranean cuisine, from savory kebabs and fresh seafood to traditional lahmacun, freshly baked pides, colorful salads, vegetarian specialties, shareable appetizers, and much more. Whether you’re looking for something light and fresh or a hearty, satisfying meal, you’ll find plenty to discover at our table.',
     },
   },
 
