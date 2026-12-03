@@ -23,9 +23,16 @@ import { Icon } from '../shared/icon';
         <h2 id="apps-title" class="label">Order on an app</h2>
         <ul class="partners">
           @for (p of site.deliveryPartners; track p.name) {
-            <li>
+            @let preferred = p.name === site.preferredPartner;
+            <li [class.preferred]="preferred">
               <a [href]="p.url" target="_blank" rel="noopener" class="partner">
+                @if (preferred) {
+                  <span class="pick"><app-icon name="star" [size]="14" /> Preferred by Safir</span>
+                }
                 <span class="logo"><img [src]="p.logo" alt="" loading="lazy" /></span>
+                @if (preferred) {
+                  <span class="why">Order direct: the best way to support us</span>
+                }
                 <span class="cta">Order on {{ p.name }} <app-icon name="arrow-right" [size]="16" /></span>
               </a>
             </li>
@@ -78,7 +85,7 @@ import { Icon } from '../shared/icon';
       margin: 0;
       padding: 0;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      grid-template-columns: 1.25fr 1fr 1fr;
       gap: 14px;
     }
     .partner {
@@ -108,6 +115,44 @@ import { Icon } from '../shared/icon';
       max-width: 160px;
       width: auto;
       object-fit: contain;
+    }
+    /* Preferred partner: twice as tall, labeled */
+    .preferred {
+      grid-row: span 2;
+    }
+    .preferred .partner {
+      border: 2px solid var(--blue);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
+    }
+    .preferred .logo img {
+      max-height: 84px;
+      max-width: 220px;
+    }
+    .preferred .cta {
+      background: var(--blue);
+      color: #fff;
+    }
+    .pick {
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .why {
+      padding: 0 16px 18px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
     }
     .cta {
       display: flex;
@@ -192,6 +237,20 @@ import { Icon } from '../shared/icon';
       .cta {
         font-size: 14px;
         padding: 10px 6px;
+      }
+      .pick {
+        margin-top: 10px;
+        padding: 4px 8px;
+        font-size: 10px;
+        letter-spacing: 0.3px;
+        white-space: nowrap;
+      }
+      .pick app-icon {
+        display: none;
+      }
+      .why {
+        padding: 0 10px 12px;
+        font-size: 13px;
       }
       .card .btn {
         width: 100%;

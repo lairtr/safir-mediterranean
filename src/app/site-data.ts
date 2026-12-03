@@ -119,7 +119,9 @@ export const SITE = {
     { name: 'Baklava', menuItem: 'Baklava', ...img('dish-baklava', [480, 960]) },
   ],
 
-  // First = the restaurant's preferred channel (Toast: no commission).
+  // List order is display order. The preferred partner (no commission) is
+  // shown as a larger, labeled card on the Order Online page.
+  preferredPartner: 'Toast',
   deliveryPartners: [
     { name: 'Toast', logo: 'images/toast.svg', url: 'https://order.toasttab.com/online/safir-mediterranean-lic-47-31-vernon-boulevard' },
     { name: 'DoorDash', logo: 'images/doordash.png', url: 'https://www.doordash.com/store/safir-mediterranean-queens-2578388' },
