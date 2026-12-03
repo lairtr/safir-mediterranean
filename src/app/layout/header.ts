@@ -37,10 +37,10 @@ import { OpenStatus } from '../shared/open-status';
 
         <nav class="nav" aria-label="Main">
           <a routerLink="/" fragment="contact-us">Visit</a>
-          <a [href]="site.cateringUrl" target="_blank" rel="noopener">Catering</a>
         </nav>
 
         <div class="ctas">
+          <a class="btn btn-outline catering" [href]="site.cateringUrl" target="_blank" rel="noopener" aria-label="Catering on ezCater (opens in a new tab)">ezCater</a>
           <a class="btn btn-outline" routerLink="/menu">Menu</a>
           <a class="btn btn-primary" routerLink="/order-online">
             <span class="long">Order Online</span><span class="short">Order</span>
@@ -263,6 +263,9 @@ import { OpenStatus } from '../shared/open-status';
       .ctas .btn {
         padding: 10px 14px;
         font-size: 15px;
+      }
+      .catering {
+        display: none;
       }
       .long {
         display: none;

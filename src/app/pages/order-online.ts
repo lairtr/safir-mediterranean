@@ -49,8 +49,9 @@ import { Icon } from '../shared/icon';
 
         <section class="card" aria-labelledby="catering-title">
           <h2 id="catering-title" class="label">Catering</h2>
+          <img class="ezcater" src="images/ezcater.svg" alt="ezCater" width="507" height="75" loading="lazy" />
           <p>Feeding a group? Order catering trays through ezCater.</p>
-          <a class="btn btn-outline btn-lg" [href]="site.cateringUrl" target="_blank" rel="noopener">Order Catering</a>
+          <a class="btn btn-outline btn-lg" [href]="site.cateringUrl" target="_blank" rel="noopener">Order on ezCater</a>
         </section>
 
         <figure class="card badge">
@@ -171,6 +172,12 @@ import { Icon } from '../shared/icon';
       grid-template-columns: 1fr 1fr auto;
       gap: 14px;
       margin-top: 28px;
+    }
+    .ezcater {
+      display: block;
+      width: 150px;
+      height: auto;
+      margin-bottom: 12px;
     }
     .card {
       margin: 0;
