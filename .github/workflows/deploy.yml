@@ -1,33 +1,28 @@
-# Builds the Angular site and publishes it to the `gh-pages` branch, which
-# GitHub Pages serves. Run it from the Actions tab ("Deploy website" → Run
-# workflow) whenever you want the live site to match `main`.
+# Builds the Angular site and publishes it to Cloudflare Pages, which serves
+# https://safir-mediterranean.com. Run it from the Actions tab ("Deploy
+# website" → Run workflow) whenever you want the live site to match `main`.
 #
-# One-time setup: Settings → Pages → Source: "Deploy from a branch",
-# Branch: gh-pages, folder: / (root).
-#
-# Menu: the site loads prices live from Airtable, so menu changes don't need
-# a deploy. With repository secrets AIRTABLE_TOKEN and AIRTABLE_BASE_ID set
-# (Settings → Secrets and variables → Actions), each deploy also refreshes
-# the built-in menu snapshot that search engines see.
+# Repository secrets (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN   token with Account → Cloudflare Pages → Edit
+#   CLOUDFLARE_ACCOUNT_ID  shown on the Cloudflare dashboard home page
+#   AIRTABLE_TOKEN, AIRTABLE_BASE_ID  (optional) refresh the built-in menu
+#     snapshot that search engines see. The site loads prices live from
+#     Airtable either way, so menu changes don't need a deploy.
 name: Deploy website
 
 on:
   workflow_dispatch:
-    inputs:
-      base_href:
-        description: >-
-          URL path the site is served from. Leave empty to detect it:
-          "/" with a custom domain (public/CNAME) or a <user>.github.io repo,
-          otherwise "/<repo-name>/".
-        required: false
-        default: ''
 
 permissions:
-  contents: write # push the built site to the gh-pages branch
+  contents: read
 
 concurrency:
   group: deploy-website
   cancel-in-progress: false
+
+env:
+  SITE_URL: https://safir-mediterranean.com/
+  PAGES_PROJECT: safir-mediterranean
 
 jobs:
   deploy:
@@ -48,33 +43,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Work out base href and site URL
-        id: base
-        env:
-          INPUT_BASE: ${{ inputs.base_href }}
-          REPO_NAME: ${{ github.event.repository.name }}
-          OWNER: ${{ github.repository_owner }}
-        run: |
-          if [ -n "$INPUT_BASE" ]; then
-            base="$INPUT_BASE"
-          elif [ -f public/CNAME ] || [[ "$REPO_NAME" == *.github.io ]]; then
-            base="/"
-          else
-            base="/$REPO_NAME/"
-          fi
-          # must start and end with a slash
-          [[ "$base" == /* ]] || base="/$base"
-          [[ "$base" == */ ]] || base="$base/"
-          if [ -f public/CNAME ]; then
-            host="$(tr -d '[:space:]' < public/CNAME)"
-          else
-            host="${OWNER,,}.github.io"
-          fi
-          echo "href=$base" >> "$GITHUB_OUTPUT"
-          echo "url=https://${host}${base}" >> "$GITHUB_OUTPUT"
-          echo "Base href: $base"
-          echo "Site URL:  https://${host}${base}"
-
       - name: Snapshot the menu from Airtable
         # Uses the menu JSON committed in the repo when the secret isn't set.
         if: env.HAS_AIRTABLE == 'true'
@@ -84,32 +52,28 @@ jobs:
         run: node scripts/fetch-menu.mjs
 
       - name: Build (prerenders Home, Menu and Order Online to static HTML)
-        run: npx ng build --configuration production --base-href "${{ steps.base.outputs.href }}"
+        run: npx ng build --configuration production --base-href /
 
-      - name: Prepare for GitHub Pages
-        # Absolute URLs, sitemap.xml, robots.txt, 404.html fallback, .nojekyll
-        run: node scripts/finalize-static.mjs "${{ steps.base.outputs.url }}"
+      - name: Prepare for static hosting
+        # Absolute URLs, sitemap.xml, robots.txt, 404.html fallback, _headers
+        run: node scripts/finalize-static.mjs "$SITE_URL"
 
-      - name: Publish to gh-pages branch
-        working-directory: dist/safir/browser
+      - name: Publish to Cloudflare Pages
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          git init -q -b gh-pages
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -q -m "Deploy ${GITHUB_SHA::7} from ${GITHUB_REF_NAME}"
-          # Replace the branch each time: it only ever holds the latest build.
-          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+          # First run only: create the project (an error just means it exists).
+          npx --yes wrangler@4 pages project create "$PAGES_PROJECT" --production-branch main >/dev/null 2>&1 || true
+          npx --yes wrangler@4 pages deploy dist/safir/browser \
+            --project-name "$PAGES_PROJECT" --branch main \
+            --commit-hash "$GITHUB_SHA" --commit-message "Deploy ${GITHUB_SHA::7}"
 
       - name: Summary
-        env:
-          SITE_URL: ${{ steps.base.outputs.url }}
         run: |
           {
             echo "### Website published"
             echo ""
-            echo "Built \`${GITHUB_SHA::7}\` and pushed it to the \`gh-pages\` branch."
-            echo "Live at: ${SITE_URL} (Pages takes about a minute to update)"
+            echo "Built \`${GITHUB_SHA::7}\` and deployed it to Cloudflare Pages (project \`$PAGES_PROJECT\`)."
+            echo "Live at: ${SITE_URL} (and https://${PAGES_PROJECT}.pages.dev)"
           } >> "$GITHUB_STEP_SUMMARY"

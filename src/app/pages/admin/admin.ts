@@ -46,7 +46,7 @@ const money = (n?: number) => (n === undefined ? '' : `$${n.toFixed(2)}`);
 /**
  * /admin — edit the menu in Airtable through the menu API. Changes show on the
  * website within about a minute. Not linked from the site, not prerendered
- * (GitHub Pages answers it with status 404), not in the sitemap, noindex.
+ * (the host answers it with status 404), not in the sitemap, noindex.
  */
 @Component({
   selector: 'app-admin',

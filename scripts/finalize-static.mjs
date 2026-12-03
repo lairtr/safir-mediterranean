@@ -1,8 +1,8 @@
-// Prepares the built site in dist/safir/browser for static hosting (GitHub Pages):
+// Prepares the built site in dist/safir/browser for static hosting (Cloudflare Pages):
 //   - replaces the __SITE_URL__ placeholder with the site's absolute URL
 //     (canonical links, link previews, structured data)
 //   - writes sitemap.xml and robots.txt for the prerendered pages
-//   - creates 404.html (client-side fallback for any other path) and .nojekyll
+//   - creates 404.html (client-side fallback for any other path) and _headers
 //
 // usage: node scripts/finalize-static.mjs https://safir-mediterranean.com/
 import { readdir, readFile, rm, writeFile, copyFile } from 'node:fs/promises';
@@ -50,8 +50,28 @@ await writeFile(
 await writeFile(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}sitemap.xml\n`);
 
 // 3. Static-hosting extras
-await copyFile(join(OUT, 'index.csr.html'), join(OUT, '404.html')); // unknown paths → app
-await writeFile(join(OUT, '.nojekyll'), ''); // serve files as-is on GitHub Pages
-for (const f of ['_redirects', '.htaccess']) await rm(join(OUT, f), { force: true });
+// Unknown paths (and /admin) get the app with status 404, so they stay out of
+// search results. With a 404.html, Cloudflare Pages serves it for those.
+await copyFile(join(OUT, 'index.csr.html'), join(OUT, '404.html'));
+await writeFile(
+  join(OUT, '_headers'),
+  [
+    '/*',
+    '  X-Content-Type-Options: nosniff',
+    '  Referrer-Policy: strict-origin-when-cross-origin',
+    '/admin*',
+    '  X-Robots-Tag: noindex, nofollow',
+    '  Cache-Control: no-store',
+    // Build files have content hashes in their names, so they never change.
+    '/*.js',
+    '  Cache-Control: public, max-age=31536000, immutable',
+    '/*.css',
+    '  Cache-Control: public, max-age=31536000, immutable',
+    '/fonts/*',
+    '  Cache-Control: public, max-age=31536000, immutable',
+    '',
+  ].join('\n'),
+);
+for (const f of ['_redirects', '.htaccess', '.nojekyll']) await rm(join(OUT, f), { force: true });
 
 console.log(`✓ finalized for ${siteUrl}: ${pages.length} pages in sitemap (${pages.map((p) => '/' + p).join(', ')})`);

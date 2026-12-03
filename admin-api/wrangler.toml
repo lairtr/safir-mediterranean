@@ -9,4 +9,4 @@ compatibility_date = "2026-11-01"
 # Websites allowed to use the admin endpoints (comma-separated, no trailing
 # slash). The public menu endpoint is open to all.
 # Remove http://localhost:4200 if you never run the admin page locally.
-ALLOWED_ORIGINS = "https://lairtr.github.io,http://localhost:4200"
+ALLOWED_ORIGINS = "https://safir-mediterranean.com,https://www.safir-mediterranean.com,https://safir-mediterranean.pages.dev,https://lairtr.github.io,http://localhost:4200"

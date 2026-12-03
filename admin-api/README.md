@@ -10,7 +10,7 @@ website /menu  ── GET /public/menu ──▶ ┐
 admin  /admin  ── password/session ──▶ ┘
 ```
 
-**Why a Worker:** the website is static files on GitHub Pages, so anything in
+**Why a Worker:** the website is static files on Cloudflare Pages, so anything in
 its code is public. The Airtable token and the password hash are encrypted
 Worker secrets. They never reach the browser or this repository.
 
@@ -29,7 +29,7 @@ Worker secrets. They never reach the browser or this repository.
 - A menu or category that still has entries can't be deleted.
 
 **Hidden from search engines:** `/admin` isn't linked anywhere, isn't
-prerendered (GitHub Pages answers it with HTTP 404), isn't in the sitemap,
+prerendered (the host answers it with HTTP 404), isn't in the sitemap,
 and is marked `noindex`.
 
 ## Airtable fields
@@ -78,7 +78,7 @@ npx wrangler deploy
    `src/app/api-config.ts`. Then commit and run the "Deploy website" workflow
    once.
 2. `ALLOWED_ORIGINS` in `wrangler.toml` must include the site's address, e.g.
-   `https://lairtr.github.io` or a custom domain. Redeploy the Worker after
+   `https://safir-mediterranean.com`. Redeploy the Worker after
    changing it.
 3. Recommended: in the Cloudflare dashboard, go to Security → WAF → Rate
    limiting rules. Add a rule that allows about 10 requests per minute to
