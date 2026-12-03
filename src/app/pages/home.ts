@@ -112,7 +112,9 @@ import { HeroSlider } from './hero-slider';
         </ul>
         <div class="order-actions">
           <a class="btn btn-light btn-lg" [href]="site.phone.tel"><app-icon name="phone" [size]="18" /> Call {{ site.phone.display }}</a>
-          <a class="btn btn-ghost btn-lg" [href]="site.cateringUrl" target="_blank" rel="noopener">Catering via ezCater</a>
+          <a class="btn btn-light btn-lg catering" [href]="site.cateringUrl" target="_blank" rel="noopener">
+            Catering on <img src="images/ezcater.svg" alt="ezCater" width="507" height="75" loading="lazy" />
+          </a>
         </div>
       </div>
     </section>
@@ -359,6 +361,10 @@ import { HeroSlider } from './hero-slider';
       max-height: 60px;
       width: auto;
       object-fit: contain;
+    }
+    .catering img {
+      width: 96px;
+      height: auto;
     }
     .order-actions {
       display: flex;
