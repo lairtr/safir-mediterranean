@@ -103,8 +103,12 @@ import { HeroSlider } from './hero-slider';
         <p class="section-sub light">Order on your favorite app or call us directly.</p>
         <ul class="partners">
           @for (p of site.deliveryPartners; track p.name) {
-            <li>
-              <a [href]="p.url" target="_blank" rel="noopener" [attr.aria-label]="'Order on ' + p.name">
+            @let preferred = p.name === site.preferredPartner;
+            <li [class.preferred]="preferred">
+              <a [href]="p.url" target="_blank" rel="noopener" [attr.aria-label]="'Order on ' + p.name + (preferred ? ', preferred by Safir' : '')">
+                @if (preferred) {
+                  <span class="pick" aria-hidden="true">Preferred by Safir</span>
+                }
                 <img [src]="p.logo" [alt]="p.name" loading="lazy" />
               </a>
             </li>
@@ -352,6 +356,25 @@ import { HeroSlider } from './hero-slider';
       background: #fff;
       border-radius: var(--radius);
       transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .partners .preferred a {
+      position: relative;
+      box-shadow: 0 0 0 3px var(--red-cta), 0 10px 24px rgba(0, 0, 0, 0.2);
+    }
+    .pick {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--red-cta);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
     }
     .partners a:hover {
       transform: translateY(-3px);
